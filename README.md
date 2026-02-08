@@ -33,11 +33,17 @@ simon-says-game/
 - style.css  
 - script.js  
 
+## 🌐 Live Demo
+
+https://Digvijay-djcodes.github.io/simon-says-game/
+
 ## 📖 What I Learned
 
 - DOM manipulation using JavaScript
 - Event handling and user interaction
 - Game state management
 - Working with arrays and condition checks
+
+
 
 
