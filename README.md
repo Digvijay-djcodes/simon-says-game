@@ -33,12 +33,6 @@ simon-says-game/
 - style.css  
 - script.js  
 
-## 🌐 Live Demo
-
-https://<your-username>.github.io/simon-says-game/
-
-(Replace `<your-username>` with your GitHub username after enabling GitHub Pages.)
-
 ## 📖 What I Learned
 
 - DOM manipulation using JavaScript
