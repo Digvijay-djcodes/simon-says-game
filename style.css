@@ -1,40 +1,86 @@
 body {
   text-align: center;
+  background: #121212;
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
 }
 
-.btn {
-  height: 200px;
-  width: 200px;
-  border-radius: 20%;
-  border: 10px solid black;
-  margin: 2.5rem;
+/* Title */
+h1 {
+  margin-top: 15px;
 }
 
-.btn-container {
+/* Scoreboard */
+.scoreboard {
   display: flex;
   justify-content: center;
+  gap: 30px;
+  margin: 10px 0;
+  font-size: 18px;
 }
 
-.yellow {
-  background-color: #f99b45;
+.scoreboard p {
+  margin: 0;
+  font-weight: bold;
 }
 
-.red {
-  background-color: #d95980;
+/* Start Button */
+#start-btn {
+  padding: 10px 25px;
+  margin: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.purple {
-  background-color: #819ff9;
+/* Game Grid */
+.container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  width: 320px;
+  margin: 30px auto;
 }
 
-.green {
-  background-color: #63aac0;
+/* Buttons */
+.btn {
+  height: 150px;
+  border-radius: 20px;
+  cursor: pointer;
+  opacity: 0.9;
 }
 
-.flash {
-  background-color: white;
+.green { background: #2ecc71; }
+.red { background: #e74c3c; }
+.yellow { background: #f1c40f; }
+.blue { background: #3498db; }
+
+.pressed {
+  opacity: 0.4;
+  box-shadow: 0 0 20px white;
 }
 
-.userflash {
-  background-color: green;
+/* Game Over effect */
+.game-over {
+  background: crimson !important;
+}
+
+/* 📱 Mobile Responsive */
+@media(max-width: 500px) {
+  .container {
+    width: 90vw;
+  }
+
+  .btn {
+    height: 35vw;
+  }
+}
+
+.footer {
+  margin-top: 40px;
+  padding: 15px;
+  font-size: 14px;
+  color: #aaa;
+  text-align: center;
 }

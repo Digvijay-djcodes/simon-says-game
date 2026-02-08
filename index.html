@@ -1,26 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simon Says Game</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <h1>Simon Says Game</h1>
-    <h2>Press any key to start the game</h2>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simon Says Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-    <div class="btn-container">
-      <div class="line-one">
-        <div class="btn red" type="button" id="red">1</div>
-        <div class="btn yellow" type="button" id="yellow">2</div>
-      </div>
-      <div class="line-two">
-        <div class="btn green" type="button" id="green">3</div>
-        <div class="btn purple" type="button" id="purple">4</div>
-      </div>
-    </div>
+<body>
 
-    <script src="app.js"></script>
-  </body>
+  <h1>🎮 Simon Says Game</h1>
+
+  <h2 id="level-title">Press Start</h2>
+
+  <!-- Scoreboard -->
+  <div class="scoreboard">
+    <p>Level: <span id="level">0</span></p>
+    <p>Score: <span id="score">0</span></p>
+    <p>High Score: <span id="high-score">0</span></p>
+  </div>
+
+  <button id="start-btn">Start Game</button>
+
+  <!-- Game Buttons -->
+  <div class="container">
+    <div id="green" class="btn green"></div>
+    <div id="red" class="btn red"></div>
+    <div id="yellow" class="btn yellow"></div>
+    <div id="blue" class="btn blue"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
 </html>

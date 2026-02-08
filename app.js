@@ -1,82 +1,120 @@
-let gameSeq = [];
-let userSeq = [];
+const colors = ["green", "red", "yellow", "blue"];
 
-let btns = ["yellow", "red", "purple", "green"];
-
-let started = false;
+let gamePattern = [];
+let userPattern = [];
 let level = 0;
+let started = false;
 
-let h2 = document.querySelector("h2");
+/* DOM */
+const title = document.getElementById("level-title");
+const levelText = document.getElementById("level");
+const scoreText = document.getElementById("score");
+const highScoreText = document.getElementById("high-score");
+const startBtn = document.getElementById("start-btn");
 
-document.addEventListener("keypress", function () {
-  if (started == false) {
-    console.log("game is started");
-    started = true;
+/* High Score from localStorage */
+let highScore = localStorage.getItem("simonHighScore") || 0;
+highScoreText.innerText = highScore;
 
-    levelUp();
-  }
+/* 🔊 Sound */
+function playSound(color) {
+  const audio = new Audio(
+    "https://s3.amazonaws.com/freecodecamp/simonSound" +
+    (colors.indexOf(color) + 1) +
+    ".mp3"
+  );
+  audio.play();
+}
+
+/* Button animation */
+function animatePress(color) {
+  const btn = document.getElementById(color);
+  btn.classList.add("pressed");
+
+  setTimeout(() => {
+    btn.classList.remove("pressed");
+  }, 200);
+}
+
+/* Start Game */
+startBtn.addEventListener("click", () => {
+  if (!started) startGame();
 });
 
-function gameFlash(btn) {
-  btn.classList.add("flash");
-  setTimeout(function () {
-    btn.classList.remove("flash");
-  }, 250);
+function startGame() {
+  started = true;
+  level = 0;
+  gamePattern = [];
+  nextSequence();
 }
 
-function userFlash(btn) {
-  btn.classList.add("userflash");
-  setTimeout(function () {
-    btn.classList.remove("userflash");
-  }, 250);
-}
-
-function levelUp() {
-  userSeq = [];
+/* Next Level */
+function nextSequence() {
+  userPattern = [];
   level++;
-  h2.innerText = `Level ${level}`;
 
-  let randIdx = Math.floor(Math.random() * 3);
-  let randColor = btns[randIdx];
-  let randBtn = document.querySelector(`.${randColor}`);
-  gameSeq.push(randColor);
-  console.log(gameSeq);
-  gameFlash(randBtn);
+  levelText.innerText = level;      // level display
+  scoreText.innerText = level - 1; // score
+
+  title.innerText = "Level " + level;
+
+  const randomColor = colors[Math.floor(Math.random() * 4)];
+  gamePattern.push(randomColor);
+
+  animatePress(randomColor);
+  playSound(randomColor);
 }
 
-function checkAns(idx) {
-  if (userSeq[idx] === gameSeq[idx]) {
-    if (userSeq.length == gameSeq.length) {
-      setTimeout(levelUp, 1000);
+/* User Click */
+document.querySelectorAll(".btn").forEach(button => {
+  button.addEventListener("click", function () {
+
+    if (!started) return;
+
+    const color = this.id;
+    userPattern.push(color);
+
+    animatePress(color);
+    playSound(color);
+
+    checkAnswer(userPattern.length - 1);
+  });
+});
+
+/* Check Answer */
+function checkAnswer(index) {
+  if (userPattern[index] === gamePattern[index]) {
+    if (userPattern.length === gamePattern.length) {
+      setTimeout(nextSequence, 700);
     }
   } else {
-    h2.innerHTML = `Game Over! Your score was <b>${level}</b> <br> Press any key to start.`;
-    document.querySelector("body").style.backgroundColor = "red";
-    setTimeout(function () {
-      document.querySelector("body").style.backgroundColor = "white";
-    }, 150);
-    reset();
+    gameOver();
   }
 }
 
-function btnPress() {
-  let btn = this;
-  userFlash(btn);
+/* Game Over */
+function gameOver() {
+  playSound("red");
 
-  userColor = btn.getAttribute("id");
-  userSeq.push(userColor);
+  document.body.classList.add("game-over");
 
-  checkAns(userSeq.length - 1);
-}
+  const finalScore = level - 1;
 
-let allBtns = document.querySelectorAll(".btn");
-for (btn of allBtns) {
-  btn.addEventListener("click", btnPress);
-}
+  title.innerText = "Game Over! Final Score: " + finalScore;
 
-function reset() {
+  /* Update High Score */
+  if (finalScore > highScore) {
+    highScore = finalScore;
+    localStorage.setItem("simonHighScore", highScore);
+    highScoreText.innerText = highScore;
+  }
+
+  levelText.innerText = 0;
+  scoreText.innerText = 0;
+
+  setTimeout(() => {
+    document.body.classList.remove("game-over");
+  }, 300);
+
   started = false;
-  gameSeq = [];
-  userSeq = [];
-  level = 0;
 }
